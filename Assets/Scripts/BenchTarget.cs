@@ -2,13 +2,14 @@ using UnityEngine;
 
 public class BenchTarget : MonoBehaviour
 {
-    public float speed = 0.15f;
+    public float speed = 0.35f;
     public int contacts, gates;
+    public float drivenAxis { get; set; }
     Rigidbody body;
     void Awake() { body = GetComponent<Rigidbody>(); }
     void FixedUpdate()
     {
-        float direction = Input.GetAxisRaw("Horizontal");
+        float direction = Mathf.Clamp(Input.GetAxisRaw("Horizontal")+drivenAxis,-1,1);
         if (direction != 0) Drive(direction);
     }
     public void Drive(float direction)

@@ -39,7 +39,7 @@ public static class WorkshopBuilder
             Box("Bench leg", new Vector3(x,.39f,z), new Vector3(.06f,.78f,.06f), blue);
         Box("Optical rail", new Vector3(0,.855f,0), new Vector3(.70f,.03f,.13f), black);
         for(int i=0;i<=30;i++)
-            Box("Scale " + i, new Vector3(-.23f+.01f*i,.872f,-.052f), new Vector3(.001f,.002f,i%5==0?.02f:.009f), pale);
+            Object.DestroyImmediate(Box("Scale " + i, new Vector3(-.23f+.01f*i,.872f,-.052f), new Vector3(.001f,.002f,i%5==0?.02f:.009f), pale).GetComponent<Collider>());
         Box("Rail stop", new Vector3(.29f,.904f,0), new Vector3(.018f,.07f,.11f), red);
         var sensor = Box("Distance sensor", new Vector3(-.25f,.92f,0), new Vector3(.065f,.10f,.09f), blue);
         var glass = Box("Emitter", new Vector3(-.216f,.926f,0), new Vector3(.005f,.035f,.035f), red);

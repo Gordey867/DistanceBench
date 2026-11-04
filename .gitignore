@@ -10,3 +10,5 @@
 *.csproj
 *.sln*
 .DS_Store
+
+/.vscode/
