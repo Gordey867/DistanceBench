@@ -11,6 +11,15 @@ public class RoomBench : MonoBehaviour
     bool placed;
     void Start()
     {
+        var label = card.GetComponent<TextMesh>();
+        label.color = Color.white;
+        var background = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        background.name = "Тло картки";
+        Destroy(background.GetComponent<Collider>());
+        background.transform.SetParent(card.transform, false);
+        background.transform.localPosition = new Vector3(0, 0, .004f);
+        background.transform.localScale = new Vector3(.26f, .065f, .005f);
+        background.GetComponent<Renderer>().sharedMaterial = instrument.GetComponentInChildren<Renderer>().sharedMaterial;
         instrument.gameObject.SetActive(false); card.SetActive(false);
         MRUK.Instance.RegisterSceneLoadedCallback(Place);
     }

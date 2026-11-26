@@ -18,7 +18,7 @@ public static class MixedWorkshop
         var sensor=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/DistanceSensor.prefab"));
         var card=new GameObject("Картка DT-3");var text=card.AddComponent<TextMesh>();
         text.text="DT-3   Оптичний датчик\n50 / 100 / 150 мм   ±2 мм";text.fontSize=48;text.characterSize=.005f;text.anchor=TextAnchor.MiddleCenter;
-        text.alignment=TextAlignment.Center;text.color=new Color32(22,37,44,255);
+        text.alignment=TextAlignment.Center;
         var controller=new GameObject("Розміщення на столі").AddComponent<RoomBench>();controller.instrument=sensor.transform;controller.card=card;
         var light=new GameObject("Світло",typeof(Light)).GetComponent<Light>();light.type=LightType.Directional;light.transform.rotation=Quaternion.Euler(50,-30,0);
         EditorSceneManager.SaveScene(scene,"Assets/Scenes/MixedBench.unity");
