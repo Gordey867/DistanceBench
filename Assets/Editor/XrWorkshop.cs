@@ -46,7 +46,7 @@ public static class XrWorkshop
             foreach(var feature in OpenXRSettings.GetSettingsForBuildTargetGroup(group).GetFeatures())
             {
                 string id=feature.GetType().Name;
-                if (new[]{"OculusTouchControllerProfile","MetaQuestTouchPlusControllerProfile","HandInteractionProfile","OpenXRHandTrackingFeature","MetaXRFeature","MetaXRSpatialEntityFeature"}.Contains(id))
+                if (new[]{"OculusTouchControllerProfile","MetaQuestTouchPlusControllerProfile","HandInteractionProfile","HandTracking","MetaHandTrackingAim","MetaXRFeature","MetaXRSpatialEntityFeature"}.Contains(id))
                 { feature.enabled=true; EditorUtility.SetDirty(feature); }
             }
             EditorUtility.SetDirty(manager);
